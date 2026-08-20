@@ -1070,6 +1070,21 @@ tswapscreen(void)
 }
 
 void
+selshift(int n)
+{
+	/* 滚动历史视图时平移选中区域，不做屏幕边界检查。
+	 * 原 selscroll() 在平移后会检查选中是否仍在 [term.top, term.bot]
+	 * 屏幕范围内，超出即 selclear() —— 而滚动历史时选中坐标本来就会
+	 * 超出屏幕范围（指向历史缓冲区里的行），导致选中被误清。
+	 * 这里只做纯平移，选中永远跟随文本。 */
+	if (sel.ob.x == -1 || sel.alt != IS_SET(MODE_ALTSCREEN))
+		return;
+	sel.ob.y += n;
+	sel.oe.y += n;
+	selnormalize();
+}
+
+void
 kscrolldown(const Arg* a)
 {
 	int n = a->i;
@@ -1082,7 +1097,7 @@ kscrolldown(const Arg* a)
 
 	if (term.scr > 0) {
 		term.scr -= n;
-		selscroll(0, -n);
+		selshift(-n);
 		tfulldirt();
 	}
 }
@@ -1097,7 +1112,7 @@ kscrollup(const Arg* a)
 
 	if (term.scr <= HISTSIZE-n) {
 		term.scr += n;
-		selscroll(0, n);
+		selshift(n);
 		tfulldirt();
 	}
 }
