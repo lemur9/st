@@ -237,7 +237,7 @@ static Shortcut shortcuts[] = {
  * If you want keys other than the X11 function keys (0xFD00 - 0xFFFF)
  * to be mapped below, add them to this array.
  */
-static KeySym mappedkeys[] = { -1 };
+static KeySym mappedkeys[] = { XK_N, XK_F, XK_R, XK_Z };
 
 /*
  * State bits to ignore when matching key or button events.  By default,
@@ -250,6 +250,12 @@ static uint ignoremod = Mod2Mask|XK_SWITCH_MOD;
  * world. Please decide about changes wisely.
  */
 static Key key[] = {
+	/* CSI u: distinguish Ctrl+Shift from Ctrl, and Ctrl+Tab from Tab. */
+	{ XK_N,              ControlMask|ShiftMask, "\033[110;6u", 0, 0 },
+	{ XK_F,              ControlMask|ShiftMask, "\033[102;6u", 0, 0 },
+	{ XK_R,              ControlMask|ShiftMask, "\033[114;6u", 0, 0 },
+	{ XK_Z,              ControlMask|ShiftMask, "\033[122;6u", 0, 0 },
+	{ XK_Tab,            ControlMask,           "\033[9;5u",   0, 0 },
 	/* keysym           mask            string      appkey appcursor */
 	{ XK_KP_Home,       ShiftMask,      "\033[2J",       0,   -1},
 	{ XK_KP_Home,       ShiftMask,      "\033[1;2H",     0,   +1},
